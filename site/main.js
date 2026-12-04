@@ -228,5 +228,5 @@ overlay.addEventListener('keydown', e => {
 
 // Live star count; the button still says "Star" if GitHub's API is unreachable or rate-limited.
 fetch('https://api.github.com/repos/moneytosms/mochi').then(r => r.ok && r.json()).then(d => {
-  if (d?.stargazers_count > 0) $('#stars').textContent = `Star · `;
+  if (d?.stargazers_count > 0) $('#stars').textContent = `Star · ${d.stargazers_count.toLocaleString()}`;
 }).catch(() => {});
