@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleName</key>
+    <string>Mochi</string>
+    <key>CFBundleDisplayName</key>
+    <string>Mochi</string>
+    <key>CFBundleIdentifier</key>
+    <string>dev.moneytosms.mochi</string>
+    <key>CFBundleExecutable</key>
+    <string>Mochi</string>
+    <key>CFBundlePackageType</key>
+    <string>APPL</string>
+    <key>CFBundleShortVersionString</key>
+    <string>0.1.0</string>
+    <key>CFBundleVersion</key>
+    <string>1</string>
+    <key>CFBundleIconFile</key>
+    <string>AppIcon</string>
+    <key>LSMinimumSystemVersion</key>
+    <string>14.0</string>
+    <key>LSUIElement</key>
+    <true/>
+    <key>LSApplicationCategoryType</key>
+    <string>public.app-category.healthcare-fitness</string>
+    <key>NSHighResolutionCapable</key>
+    <true/>
+    <key>NSCameraUsageDescription</key>
+    <string>Mochi only checks whether your camera is already on, so it never interrupts a call. It never records anything.</string>
+    <key>NSHumanReadableCopyright</key>
+    <string>MIT License. Made by Srimoney.</string>
+</dict>
+</plist>
