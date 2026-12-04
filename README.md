@@ -14,9 +14,10 @@ No accounts, no network, no tracking.
 **Homebrew**
 
 ```sh
-brew tap moneytosms/mochi https://github.com/moneytosms/mochi
-brew install --cask mochi
+brew install --cask moneytosms/tap/mochi
 ```
+
+Updates come through `brew upgrade` like any other app.
 
 **DMG:** grab `Mochi.dmg` from [Releases](https://github.com/moneytosms/mochi/releases/latest)
 and drag Mochi to Applications. It isn't notarized yet, so the first time, right-click it
@@ -53,13 +54,14 @@ Breaks due within 5 minutes of each other merge into one. Everything below is a 
 
 ## Releasing
 
-Push a tag and GitHub Actions builds a universal `Mochi.dmg` and attaches it to a release:
+Push a tag and GitHub Actions builds a universal `Mochi.dmg`, attaches it to a release,
+and publishes the updated cask to [moneytosms/homebrew-tap](https://github.com/moneytosms/homebrew-tap):
 
 ```sh
-git tag v0.2.0 && git push --tags
+git tag v0.2.0 && git push origin v0.2.0
 ```
 
-The Homebrew cask always points at the latest release, so there's nothing else to update.
+The cask comes from `packaging/mochi.rb.template`; the workflow fills in the version and checksum.
 
 ## Project layout
 
