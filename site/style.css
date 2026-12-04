@@ -94,7 +94,7 @@ h1, h2, h3 { letter-spacing: -.02em; margin: 0; }
 [data-color="lavender"] { background: #C3A6FF; } [data-color="mint"] { background: #8EE3BE; }
 .eyebrow { margin: 0; color: var(--accent); font-weight: 600; font-size: 17px; }
 .hero h1 { font-size: clamp(64px, 14vw, 132px); font-weight: 800; line-height: 1; letter-spacing: -.045em; margin: 4px 0 14px; }
-.lede { font-size: clamp(21px, 3vw, 28px); font-weight: 500; color: var(--ink-2); margin: 0 0 28px; line-height: 1.25; }
+.lede { font-size: clamp(21px, 3vw, 28px); font-weight: 500; color: var(--ink-2); margin: 0 0 28px; line-height: 1.35; }
 .ctas { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-bottom: 28px; }
 .cmd {
   display: inline-flex; align-items: center; gap: 12px; max-width: 100%;
