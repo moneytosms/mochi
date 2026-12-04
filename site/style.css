@@ -22,23 +22,20 @@ code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: .9em; 
 h1, h2, h3 { letter-spacing: -.02em; margin: 0; }
 .ic { width: 1.1em; height: 1.1em; vertical-align: -.18em; color: var(--pink-dark); }
 
-/* Pastel sky, the same drifting light as the film and the app's break backdrop */
-.sky { position: fixed; inset: -20vmax; z-index: -1; filter: blur(70px); pointer-events: none; }
-.sky i { position: absolute; width: 60vmax; height: 60vmax; border-radius: 50%; opacity: .75; animation: drift 28s ease-in-out infinite alternate; }
-.sky i:nth-child(1) { background: var(--pink-light); left: 10%; top: 5%; }
-.sky i:nth-child(2) { background: var(--peach); right: 5%; top: 0; animation-delay: -7s; }
-.sky i:nth-child(3) { background: var(--lavender); left: 0; bottom: 0; animation-delay: -14s; }
-.sky i:nth-child(4) { background: var(--mint); right: 15%; bottom: 10%; opacity: .45; animation-delay: -21s; }
-@keyframes drift { to { transform: translate(8vmax, -6vmax) scale(1.15); } }
+/* Pastel sky, the same light as the film and the app's break backdrop. Static: an animated blur behind frosted panels repaints every frame. */
+.sky { position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(60vmax 50vmax at 20% 10%, #FFD6E7, transparent 70%), radial-gradient(55vmax 45vmax at 95% 0%, #FFE1CC, transparent 70%),
+    radial-gradient(60vmax 50vmax at 0% 100%, #E9DDFF, transparent 70%), radial-gradient(45vmax 40vmax at 85% 90%, rgba(214,247,232,.7), transparent 70%), #FFF3F8; }
 
 /* Liquid glass: frosted fill, bright rim, soft specular top edge */
 .glass {
   position: relative;
-  background: linear-gradient(160deg, rgba(255,255,255,.62), rgba(255,255,255,.28));
-  -webkit-backdrop-filter: blur(22px) saturate(180%); backdrop-filter: blur(22px) saturate(180%);
+  background: linear-gradient(160deg, rgba(255,255,255,.68), rgba(255,255,255,.36));
   border: 1px solid rgba(255,255,255,.7);
   box-shadow: inset 0 1px 1px rgba(255,255,255,.95), inset 0 -1px 1px rgba(255,255,255,.3), 0 1px 2px rgba(58,38,51,.04), 0 18px 50px -12px rgba(228,106,158,.28);
 }
+/* Real backdrop blur only where something scrolls or sits behind it; on a static sky it looks the same and costs a lot. */
+.nav, .menu, .break, .heads-up, .toast, .film-play { -webkit-backdrop-filter: blur(22px) saturate(180%); backdrop-filter: blur(22px) saturate(180%); }
 .glass::before {
   content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
   background: radial-gradient(120% 60% at 20% 0%, rgba(255,255,255,.55), transparent 55%);
@@ -258,3 +255,8 @@ q { display: block; font-style: italic; color: var(--ink); quotes: "\201C" "\201
 .desk-hint { position: absolute; left: 48px; top: 50%; transform: translateY(-50%); max-width: 30ch; margin: 0; font-size: 24px; font-weight: 600; line-height: 1.3; color: var(--ink-2); letter-spacing: -.01em; }
 .desk-hint b { color: var(--ink); }
 @media (max-width: 900px) { .desk-hint { position: static; transform: none; padding: 16px 20px 0; font-size: 17px; max-width: none; } }
+.gh { display: inline-flex; align-items: center; gap: 5px; padding: 7px 12px; border-radius: 999px; font-size: 14px; font-weight: 600; color: var(--ink); background: rgba(255,255,255,.6); border: 1px solid rgba(255,255,255,.85); box-shadow: inset 0 1px 0 #fff, 0 2px 8px rgba(58,38,51,.06); font-variant-numeric: tabular-nums; transition: transform .3s var(--ease); }
+.gh:hover { text-decoration: none; transform: translateY(-1px); }
+.gh svg { width: 16px; height: 16px; fill: currentColor; }
+.gh .star { width: 13px; height: 13px; fill: #E8A400; }
+@media (max-width: 600px) { .nav .gh { margin-left: auto; } .nav .gh + .btn { margin-left: 0; } }

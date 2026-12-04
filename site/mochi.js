@@ -9,6 +9,8 @@ const INK = '#3A2633';
 let colors = COLORS.pink;
 let uid = 0;
 const all = new Set();
+// Only redraw Mochis on screen.
+const seen = new IntersectionObserver(es => es.forEach(e => { e.target._m.on = e.isIntersecting; }));
 
 function blobPath(phase, squish) {
   const n = 72, cx = 50, cy = 55;
@@ -79,6 +81,8 @@ export function mochi(el) {
   const m = { el, body: el.querySelector('.body'), blob: el.querySelectorAll('.blob'), face: el.querySelector('.face'), drop: el.querySelector('.drop'), look: null };
   paint(m);
   all.add(m);
+  el._m = m;
+  seen.observe(el);
   draw(m, 0.6);
   return m;
 }
@@ -102,6 +106,6 @@ function tick(ms) {
   if (ms - last < 33) return; // 30 fps, like the app's TimelineView
   last = ms;
   const t = still.matches ? 0.6 : ms / 1000;
-  all.forEach(m => { if (m.el.getClientRects().length) draw(m, t); });
+  all.forEach(m => { if (m.on) draw(m, t); });
 }
 requestAnimationFrame(tick);
