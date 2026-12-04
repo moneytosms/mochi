@@ -17,13 +17,8 @@ jobs:
     runs-on: macos-26
     steps:
       - uses: actions/checkout@v4
-
-      - name: Set version from tag
-        if: startsWith(github.ref, 'refs/tags/v')
-        run: |
-          VERSION="${GITHUB_REF_NAME#v}"
-          /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString $VERSION" Resources/Info.plist
-          /usr/libexec/PlistBuddy -c "Set :CFBundleVersion ${{ github.run_number }}" Resources/Info.plist
+        with:
+          fetch-depth: 0 # full history + tags, so build.sh can stamp the version
 
       - name: Build DMG
         run: bash build.sh --universal --dmg

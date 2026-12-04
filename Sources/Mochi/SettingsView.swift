@@ -138,6 +138,7 @@ struct SettingsView: View {
             }
         }
         .frame(minWidth: 720, minHeight: 520)
+        .focusEffectDisabled()
         .animation(.snappy, value: ui.tab)
     }
 
@@ -201,13 +202,15 @@ struct Sidebar: View {
                     .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
+                .focusEffectDisabled() // no blue keyboard-focus ring on the sidebar
             }
 
             Spacer()
 
-            HStack(spacing: 6) {
-                Image(systemName: "sparkles")
-                Text(stats.today.taken == 1 ? "1 break today" : "\(stats.today.taken) breaks today")
+            VStack(alignment: .leading, spacing: 2) {
+                Label(stats.today.taken == 1 ? "1 break today" : "\(stats.today.taken) breaks today", systemImage: "sparkles")
+                Text("v\(AppInfo.version)")
+                    .foregroundStyle(.tertiary)
             }
             .font(.caption)
             .foregroundStyle(.secondary)
@@ -225,19 +228,24 @@ struct Sidebar: View {
 
 struct BreaksPage: View {
     @ObservedObject private var s = Settings.shared
+    @ObservedObject private var scheduler = Scheduler.shared
 
     var body: some View {
         VStack(alignment: .leading, spacing: 22) {
-            HStack(spacing: 16) {
-                MochiView(mood: .happy, size: 76)
-                VStack(alignment: .leading, spacing: 4) {
-                    Text("Hi, I'm Mochi!")
-                        .font(.system(.title3, design: .rounded).weight(.semibold))
-                    Text("I nudge you to rest your eyes, stretch and move. The defaults follow common guidelines. Tweak anything.")
-                        .font(.callout)
-                        .foregroundStyle(.secondary)
-                        .fixedSize(horizontal: false, vertical: true)
+            VStack(alignment: .leading, spacing: 14) {
+                HStack(spacing: 16) {
+                    MochiView(mood: scheduler.isResting ? .sleepy : .happy, size: 76)
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text("Hi, I'm Mochi!")
+                            .font(.system(.title3, design: .rounded).weight(.semibold))
+                        Text(scheduler.statusText)
+                            .font(.callout)
+                            .foregroundStyle(.secondary)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
                 }
+                Divider().opacity(0.5)
+                NapControls()
             }
             .padding(18)
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -745,8 +753,13 @@ struct AboutPage: View {
                     Label("GitHub", systemImage: "chevron.left.forwardslash.chevron.right")
                 }
                 .glassButton()
+                Link(destination: URL(string: "https://github.com/moneytosms/mochi/releases")!) {
+                    Label("Releases", systemImage: "arrow.down.circle")
+                }
+                .glassButton()
                 Spacer()
-                Text("Version \(Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "dev") · MIT")
+                Text("Version \(AppInfo.full) · MIT")
+                    .textSelection(.enabled)
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }

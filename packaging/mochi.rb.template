@@ -15,14 +15,15 @@ cask "mochi" do
     strategy :github_latest
   end
 
-  depends_on macos: ">= :sonoma"
+  depends_on macos: :sonoma
 
   app "Mochi.app"
 
   # Mochi isn't notarized yet, so clear the quarantine flag to let it open normally.
-  postflight do
-    system_command "/usr/bin/xattr",
-                   args: ["-dr", "com.apple.quarantine", "#{appdir}/Mochi.app"]
+  postflight_steps do
+    run "/usr/bin/xattr",
+        args:         ["-dr", "com.apple.quarantine", "/Applications/Mochi.app"],
+        must_succeed: false
   end
 
   uninstall quit:       "dev.moneytosms.mochi",

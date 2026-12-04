@@ -83,26 +83,7 @@ struct MenuView: View {
                 }
             }
         }
-        if scheduler.isPaused {
-            Button {
-                withAnimation(.snappy) { scheduler.resume() }
-            } label: {
-                Label("Wake Mochi up", systemImage: "sun.max.fill")
-                    .frame(maxWidth: .infinity)
-            }
-            .glassButton(prominent: true)
-            .controlSize(.large)
-        } else {
-            HStack(spacing: 6) {
-                Image(systemName: "moon.zzz.fill")
-                    .foregroundStyle(.secondary)
-                    .help("Nap")
-                napChip("30m", 30)
-                napChip("1h", 60)
-                napChip("2h", 120)
-                napChip("Until I wake it", nil)
-            }
-        }
+        NapControls()
     }
 
     private var footer: some View {
@@ -132,22 +113,6 @@ struct MenuView: View {
             .keyboardShortcut("q")
             .help("Quit Mochi")
         }
-    }
-
-    private func napChip(_ title: String, _ minutes: Int?) -> some View {
-        Button {
-            withAnimation(.snappy) { scheduler.pause(minutes: minutes) }
-        } label: {
-            Text(title)
-                .font(.system(.callout, design: .rounded).weight(.medium))
-                .lineLimit(1)
-                .padding(.horizontal, 10)
-                .padding(.vertical, 6)
-                .frame(maxWidth: minutes == nil ? .infinity : nil)
-                .background(Color.primary.opacity(0.07), in: Capsule())
-                .contentShape(Capsule())
-        }
-        .buttonStyle(.plain)
     }
 
     private func closeMenu() {

@@ -40,6 +40,20 @@ cp "$BIN" "$APP/Contents/MacOS/$APP_NAME"
 strip -x "$APP/Contents/MacOS/$APP_NAME" # drop debug symbols, roughly halves the size
 cp Resources/Info.plist "$APP/Contents/Info.plist"
 
+# Stamp the real version from git: tag v0.1.2 -> 0.1.2, commits after it -> 0.1.2-dev.
+PLIST="$APP/Contents/Info.plist"
+if git rev-parse --git-dir >/dev/null 2>&1; then
+  TAG="$(git describe --tags --abbrev=0 2>/dev/null || true)"
+  if [ -n "$TAG" ]; then
+    VERSION="${TAG#v}"
+    git describe --tags --exact-match >/dev/null 2>&1 || VERSION="$VERSION-dev"
+    /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString $VERSION" "$PLIST"
+  fi
+  /usr/libexec/PlistBuddy -c "Set :CFBundleVersion $(git rev-list --count HEAD)" "$PLIST"
+  /usr/libexec/PlistBuddy -c "Add :MochiCommit string $(git rev-parse --short HEAD)" "$PLIST"
+fi
+echo "  version $(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$PLIST") (build $(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$PLIST"))"
+
 echo "> Drawing the app icon"
 TMP="$(mktemp -d)"
 if "$BIN" --render-icon "$TMP/icon.png" 2>/dev/null && [ -f "$TMP/icon.png" ]; then

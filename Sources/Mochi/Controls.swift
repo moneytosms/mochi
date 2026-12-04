@@ -200,6 +200,69 @@ struct DayPicker: View {
     }
 }
 
+/// Nap buttons (or a wake-up button while napping). Shared by the menu and Settings.
+struct NapControls: View {
+    @ObservedObject private var scheduler = Scheduler.shared
+
+    var body: some View {
+        if scheduler.isPaused {
+            Button {
+                withAnimation(.snappy) { scheduler.resume() }
+            } label: {
+                Label("Wake Mochi up", systemImage: "sun.max.fill")
+                    .frame(maxWidth: .infinity)
+            }
+            .glassButton(prominent: true)
+            .controlSize(.large)
+        } else {
+            HStack(spacing: 6) {
+                Image(systemName: "moon.zzz.fill")
+                    .foregroundStyle(.secondary)
+                    .help("Nap: turn Mochi off for a while")
+                chip("30m", 30)
+                chip("1h", 60)
+                chip("2h", 120)
+                chip("Until I wake it", nil)
+            }
+        }
+    }
+
+    private func chip(_ title: String, _ minutes: Int?) -> some View {
+        Button {
+            withAnimation(.snappy) { scheduler.pause(minutes: minutes) }
+        } label: {
+            Text(title)
+                .font(.system(.callout, design: .rounded).weight(.medium))
+                .lineLimit(1)
+                .padding(.horizontal, 10)
+                .padding(.vertical, 6)
+                .frame(maxWidth: minutes == nil ? .infinity : nil)
+                .background(Color.primary.opacity(0.07), in: Capsule())
+                .contentShape(Capsule())
+        }
+        .buttonStyle(.plain)
+        .focusEffectDisabled()
+    }
+}
+
+/// Version info stamped into Info.plist by build.sh from git.
+enum AppInfo {
+    private static func value(_ key: String) -> String? {
+        Bundle.main.object(forInfoDictionaryKey: key) as? String
+    }
+
+    static var version: String { value("CFBundleShortVersionString") ?? "dev" }
+    static var build: String { value("CFBundleVersion") ?? "0" }
+    static var commit: String? { value("MochiCommit") }
+
+    /// "0.1.2 (34, a1b2c3d)"
+    static var full: String {
+        var extra = [build]
+        if let commit { extra.append(commit) }
+        return "\(version) (\(extra.joined(separator: ", ")))"
+    }
+}
+
 /// Native switch, tinted Mochi's color.
 struct MochiSwitch: View {
     @Binding var isOn: Bool
