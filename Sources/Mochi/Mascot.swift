@@ -12,7 +12,7 @@ struct MochiView: View {
 
     var body: some View {
         if animated {
-            TimelineView(.animation) { timeline in
+            TimelineView(.animation(minimumInterval: 1.0 / 30, paused: false)) { timeline in
                 MochiBody(mood: mood, size: size, t: timeline.date.timeIntervalSinceReferenceDate, colors: settings.mochiColor)
             }
         } else {

@@ -21,22 +21,38 @@ struct MochiApp: App {
             MenuBarLabel()
         }
         .menuBarExtraStyle(.window)
+        .commands {
+            CommandGroup(replacing: .appSettings) {
+                Button("Settings…") { SettingsWindowController.shared.show() }
+                    .keyboardShortcut(",")
+            }
+        }
     }
 }
 
 final class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
+        let settings = Settings.shared
+        NSApp.setActivationPolicy(settings.showInDock ? .regular : .accessory)
+
         let scheduler = Scheduler.shared
         scheduler.overlay = OverlayController()
         scheduler.pill = WarningPillController()
         scheduler.start()
 
-        let settings = Settings.shared
         if !settings.hasLaunchedBefore {
             settings.hasLaunchedBefore = true
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
                 SettingsWindowController.shared.show()
             }
         }
     }
+
+    /// Clicking the Dock icon, or opening Mochi again from Spotlight/Finder, shows Settings.
+    func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
+        SettingsWindowController.shared.show()
+        return true
+    }
+
+    func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { false }
 }

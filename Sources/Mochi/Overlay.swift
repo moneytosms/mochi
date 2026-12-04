@@ -24,6 +24,8 @@ final class BreakSession: ObservableObject {
     let skipDelay: Int
     let canSnooze: Bool
     let snoozeMinutes: Int
+    /// Something cute Mochi says during this break, if lines are on.
+    let line: String?
 
     @Published private(set) var index = 0
     @Published private(set) var segmentLeft: Int
@@ -43,6 +45,7 @@ final class BreakSession: ObservableObject {
         self.skipDelay = settings.skipDelay
         self.canSnooze = canSnooze
         self.snoozeMinutes = settings.snoozeMinutes
+        self.line = settings.mochiLines ? MochiLines.pick(for: plan, streak: Stats.shared.streak) : nil
     }
 
     static func makeSegments(plan: BreakPlan, settings: Settings) -> [Segment] {
@@ -108,6 +111,43 @@ final class BreakSession: ObservableObject {
     }
 }
 
+/// Mochi's one-liners. Short, a little dry, never preachy.
+enum MochiLines {
+    static let eye = [
+        "Your eyes called. They'd like a window seat.",
+        "Find the farthest thing you can see. Say hi to it.",
+        "The screen will still be here. Mochi checked.",
+        "Blink like nobody's watching.",
+        "Twenty feet is about four Mochis stacked. Roughly.",
+        "Look at a tree. Trees are very restful. Ask any squirrel.",
+    ]
+    static let stretch = [
+        "Your neck has been doing a question mark impression.",
+        "Shoulders have been near your ears since lunch. Let them go.",
+        "Sit tall, like there's a string on your head. Mochi has one. It's called a sprout.",
+        "Slow is the point. This isn't a speedrun.",
+        "Stretching: like refactoring, but for your spine.",
+    ]
+    static let move = [
+        "Water first. Emails can wait.",
+        "Go touch some grass. Or at least a window.",
+        "Your chair will miss you. Briefly.",
+        "Walk somewhere. Anywhere. The kitchen counts.",
+        "Legs are not just for holding up the desk.",
+    ]
+
+    static func pick(for plan: BreakPlan, streak: Int) -> String {
+        if streak >= 3 && Int.random(in: 0..<3) == 0 {
+            return "\(streak) breaks in a row. Mochi is so proud it might wobble."
+        }
+        switch plan.primary {
+        case .eye: return eye.randomElement() ?? ""
+        case .stretch: return stretch.randomElement() ?? ""
+        case .move: return move.randomElement() ?? ""
+        }
+    }
+}
+
 /// Borderless windows need this to receive key presses (Esc).
 final class OverlayWindow: NSWindow {
     override var canBecomeKey: Bool { true }
@@ -149,15 +189,21 @@ final class OverlayController {
             blur.material = .fullScreenUI
             blur.blendingMode = .behindWindow
             blur.state = .active
+            blur.alphaValue = CGFloat(Settings.shared.overlayBlur)
             blur.autoresizingMask = [.width, .height]
+
+            // Blur sits in a container so its opacity (the blur strength) doesn't fade the UI.
+            let container = NSView(frame: blur.frame)
+            container.autoresizingMask = [.width, .height]
+            container.addSubview(blur)
 
             let host = NSHostingView(rootView: BreakView(session: session, isPrimary: screen == mainScreen))
             host.sizingOptions = []
-            host.frame = blur.bounds
+            host.frame = container.bounds
             host.autoresizingMask = [.width, .height]
-            blur.addSubview(host)
+            container.addSubview(host)
 
-            window.contentView = blur
+            window.contentView = container
             window.alphaValue = 0
             window.orderFrontRegardless()
             if screen == mainScreen { window.makeKey() }

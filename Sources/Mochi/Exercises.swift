@@ -190,7 +190,7 @@ struct ExerciseFigure: View {
     @ObservedObject private var settings = Settings.shared
 
     var body: some View {
-        TimelineView(.animation(minimumInterval: nil, paused: !animated)) { timeline in
+        TimelineView(.animation(minimumInterval: 1.0 / 30, paused: !animated)) { timeline in
             let t = animated ? timeline.date.timeIntervalSinceReferenceDate : exercise.period * 0.3
             let pose = exercise.pose(at: t)
             let colors = settings.mochiColor

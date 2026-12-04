@@ -43,10 +43,14 @@ final class ActivityMonitor {
 
     // MARK: Camera
 
+    /// Created once; its device list stays current as cameras come and go.
+    private lazy var cameras = AVCaptureDevice.DiscoverySession(
+        deviceTypes: [.builtInWideAngleCamera, .external, .continuityCamera],
+        mediaType: .video, position: .unspecified
+    )
+
     func isCameraInUse() -> Bool {
-        let types: [AVCaptureDevice.DeviceType] = [.builtInWideAngleCamera, .external, .continuityCamera]
-        let session = AVCaptureDevice.DiscoverySession(deviceTypes: types, mediaType: .video, position: .unspecified)
-        return session.devices.contains { $0.isInUseByAnotherApplication }
+        cameras.devices.contains { $0.isInUseByAnotherApplication }
     }
 
     // MARK: Microphone
