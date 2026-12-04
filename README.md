@@ -1,12 +1,22 @@
-# Mochi
+<p align="center">
+  <a href="https://moneytosms.github.io/mochi/"><img src="assets/readme/hero.svg" width="100%" alt="Mochi: a tiny pink blob in your menu bar that gets you off the screen"></a>
+</p>
 
-A tiny pink blob that lives in your Mac's menu bar and gets you off the screen.
+<p align="center">
+  <a href="https://moneytosms.github.io/mochi/"><b>Website</b></a> ·
+  <a href="https://moneytosms.github.io/mochi/#try"><b>Try a break in your browser</b></a> ·
+  <a href="https://github.com/moneytosms/mochi/releases/latest"><b>Download</b></a>
+</p>
+
+<p align="center">
+  <a href="https://moneytosms.github.io/mochi/#film"><img src="assets/readme/mochi-film.gif" width="720" alt="Mochi's 22-second film: Mochi blinks, the menu opens, the screen blurs for an eye break, a neck stretch, then a water break"></a>
+</p>
 
 Every so often Mochi blurs your screen and asks you to look far away, walks you through a
 few seated neck and posture stretches, or sends you off to drink water and walk around.
 It notices when you're on a call or watching something and waits.
 
-Native Swift and SwiftUI, Liquid Glass on macOS 26+, a few megabytes on disk.
+Native Swift and SwiftUI, Liquid Glass on macOS 26+, a few megabytes on disk, macOS 14 or later.
 No accounts, no network, no tracking.
 
 ## Install
@@ -80,6 +90,7 @@ Sources/Mochi/
   Controls.swift        glass rows, pill steppers, chips, day picker, backdrop
   Glass.swift           Liquid Glass with a fallback for older macOS
   Settings.swift        preferences
+site/                   the website, plain HTML; .github/workflows/pages.yml publishes it
 ```
 
 ## License
